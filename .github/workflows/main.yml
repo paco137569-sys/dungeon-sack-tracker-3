@@ -1,0 +1,16 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25 }
+      - run: |
+          unzip -o *.zip -d unpacked
+          cd unpacked/dungeon-sack-tracker
+          bash ./gradlew build -x test
+      - uses: actions/upload-artifact@v4
+        with: { name: mod, path: unpacked/dungeon-sack-tracker/build/libs/*.jar }
+        
